@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Hall - Accounting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loginScreen">
+        <div class="login-box">
+            <div class="login-logo">
+                <h2>Conference Hall</h2>
+                <p>Mrs. Ranjana R. Agrawal Fort, Mumbai</p>
+                <p style="margin-top:10px; font-size:12px; color:#B8943F; font-weight:bold; letter-spacing:1px;">ACCOUNTING SYSTEM</p>
+            </div>
+            <label>Username</label>
+            <input type="text" id="loginUser" placeholder="Enter username" autocomplete="username">
+            <label>Password</label>
+            <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+            <button class="login-btn" onclick="doLogin()">Sign In</button>
+            <div class="login-err" id="loginErr">Invalid username or password.</div>
+            
+            <p style="font-size:11px; color:#666; margin-top: 16px; text-align:center; background:#f9f6f0; padding:6px; border:1px dashed #B8943F;">
+                <strong>Demo Accounts:</strong><br>
+                User: admin | Pass: admin123<br>
+                User: staff | Pass: staff123
+            </p>
+        </div>
+    </div>
+
+    <div id="app">
+        <div class="topnav">
+            <div class="topnav-brand">Mrs. Ranjana R. Agrawal <span>Conference Hall</span></div>
+            <div class="topnav-nav">
+                <button class="nav-btn active" onclick="showPage('dashboard')">Dashboard</button>
+                <button class="nav-btn" onclick="showPage('newbill')">+ New Bill</button>
+                <button class="nav-btn" onclick="showPage('newexpense')">+ New Expense</button>
+                <button class="nav-btn" onclick="showPage('bills')">All Bills</button>
+                <button class="nav-btn" onclick="showPage('allexpenses')">All Expenses</button>
+                <button class="nav-btn" onclick="showPage('reports')">Reports & Bookkeeping</button>
+                <button class="nav-btn" id="usersNavBtn" onclick="showPage('users')" style="display:none">Users</button>
+            </div>
+            <div class="topnav-user">
+                <span id="currentUserLabel"></span>
+                <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+            </div>
+        </div>
+
+        <div class="page active" id="page-dashboard" style="padding:24px;">
+            <div class="dash-grid">
+                <div class="dash-card blue">
+                    <div class="dc-label">Total Bills</div>
+                    <div class="dc-value" id="dc-total">0</div>
+                    <div class="dc-sub">All time</div>
+                </div>
+                <div class="dash-card green">
+                    <div class="dc-label">Amount Collected</div>
+                    <div class="dc-value" id="dc-collected">0</div>
+                    <div class="dc-sub">Grand total received</div>
+                </div>
+                <div class="dash-card red">
+                    <div class="dc-label">Outstanding</div>
+                    <div class="dc-value" id="dc-outstanding">0</div>
+                    <div class="dc-sub">Net payable pending</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dc-label">This Month</div>
+                    <div class="dc-value" id="dc-month">0</div>
+                    <div class="dc-sub" id="dc-month-label">-</div>
+                </div>
+            </div>
+            <div class="section-title">Recent Bills <span>Last 10 transactions</span></div>
+            <table class="list-table" id="dashRecentTable">
+                <thead>
+                    <tr>
+                        <th>Bill No</th><th>Date</th><th>Client</th><th>Room</th>
+                        <th class="r">Grand Total</th><th class="r">Collected</th><th class="r">Net Payable</th><th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="dashRecentBody">
+                    <tr><td colspan="8" style="text-align:center; padding:24px; color:#aaa;">No bills yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page" id="page-newbill" style="padding:24px;">
+            <div class="section-title">New Bill <span id="editingLabel"></span></div>
+            <div class="bill-form-wrap">
+                <div class="bill-card" id="billInvoiceFormCard">
+                    <div class="bill-header">
+                        <h2>Conference Hall</h2>
+                        <div class="bh-sub">Mrs. Ranjana R. Agrawal</div>
+                        <div class="bh-addr">9, Vardhaman Chambers, Ground Floor, Cawasji Patel Street, Fort, Mumbai-400 001</div>
+                        <div class="bh-tag">BILL / INVOICE</div>
+                    </div>
+                    <div class="bmeta">
+                        <div class="bmeta-col">
+                            <div class="bmeta-row"><label>Bill No:</label><input type="text" id="fBillNo" placeholder="e.g. 2024-001"></div>
+                            <div class="bmeta-row"><label>Date :</label><input type="text" id="fDate" placeholder="DD/MM/YYYY"></div>
+                            <div class="bmeta-row"><label>Time Slot :</label><input type="text" id="fTime" placeholder="10:00 AM – 12:00 PM"></div>
+                        </div>
+                        <div class="bmeta-col">
+                            <div class="bmeta-row"><label>Name of Client :</label><input type="text" id="fClient" placeholder="Client / Organisation"></div>
+                            <div class="bmeta-row"><label>No. of Attendees :</label><input type="text" id="fAttendees" placeholder="e.g. 20"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bsec">Conference Room Charges</div>
+                    <table class="btbl">
+                        <thead>
+                            <tr><th style="width:38%">Room</th><th>Rate / Hr (₹)</th><th>Hours</th><th class="r">Amount (₹)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Conference Room A</td>
+                                <td><input class="bi wide" type="number" id="rA" value="1500" min="0" oninput="bCalc()"></td>
+                                <td><input class="bi" type="number" id="hA" value="0" min="0" oninput="bCalc()"></td>
+                                <td class="r" id="amtA">₹0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

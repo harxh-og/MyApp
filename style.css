@@ -1,0 +1,68 @@
+/* RESET & BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; font-size: 13px; background: #f0ede8; min-height: 100vh; }
+
+/* LOGIN SCREEN */
+#loginScreen {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; background: linear-gradient(135deg, #1a1a1a 60%, #2d2410 100%);
+}
+.login-box {
+    background: #fff; width: 360px; border-top: 4px solid #B8943F;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3); padding: 36px 32px 28px;
+}
+.login-logo { text-align: center; margin-bottom: 24px; }
+.login-logo h2 { font-size: 15px; letter-spacing: 1px; color: #B8943F; text-transform: uppercase; }
+.login-logo p { font-size: 11px; color: #888; margin-top: 3px; }
+.login-box label { display: block; font-size: 11px; font-weight: bold; color: #555; margin-bottom: 4px; margin-top: 14px; text-transform: uppercase; letter-spacing: .5px; }
+.login-box input { width: 100%; border: 1px solid #ddd; border-radius: 3px; padding: 9px 10px; font-size: 13px; font-family: Arial; outline: none; color: #222; }
+.login-box input:focus { border-color: #B8943F; }
+.login-btn { width: 100%; margin-top: 20px; background: #1a1a1a; color: #D4AF6A; border: none; padding: 11px; font-size: 13px; letter-spacing: 1px; cursor: pointer; font-family: Arial; border-radius: 2px; }
+.login-btn:hover { background: #B8943F; color: #1a1a1a; }
+.login-err { color: #c0392b; font-size: 11px; margin-top: 8px; text-align: center; display: none; }
+
+/* APP SHELL & TOPNAV */
+#app { display: none; min-height: 100vh; flex-direction: column; }
+.topnav {
+    background: #1a1a1a; color: #fff; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 52px; border-bottom: 3px solid #B8943F; position: sticky; top: 0; z-index: 100;
+}
+.topnav-brand { font-size: 13px; letter-spacing: 1px; color: #D4AF6A; font-weight: bold; }
+.topnav-brand span { color: #888; font-size: 11px; font-weight: normal; margin-left: 8px; }
+.topnav-nav { display: flex; gap: 2px; }
+.nav-btn { background: none; border: none; color: #aaa; padding: 8px 14px; font-size: 12px; cursor: pointer; font-family: Arial; border-radius: 2px; letter-spacing: .5px; transition: all .15s; }
+.nav-btn:hover { background: #2a2a2a; color: #D4AF6A; }
+.nav-btn.active { background: #B8943F; color: #1a1a1a; font-weight: bold; }
+.topnav-user { display: flex; align-items: center; gap: 10px; font-size: 11px; color: #888; }
+.logout-btn { background: none; border: 1px solid #444; color: #aaa; padding: 4px 10px; font-size: 11px; cursor: pointer; border-radius: 2px; font-family: Arial; }
+.logout-btn:hover { border-color: #B8943F; color: #D4AF6A; }
+
+/* PAGES & DASHBOARD */
+.page { display: none; padding: 24px; }
+.page.active { display: block; }
+.dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.dash-card { background: #fff; border: 1px solid #e0d8cc; border-left: 4px solid #B8943F; padding: 16px 18px; }
+.dash-card .dc-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+.dash-card .dc-value { font-size: 22px; font-weight: bold; color: #1a1a1a; }
+.dash-card .dc-sub { font-size: 11px; color: #aaa; margin-top: 3px; }
+.dash-card.red { border-left-color: #c0392b; } .dash-card.red .dc-value { color: #c0392b; }
+.dash-card.green { border-left-color: #27ae60; } .dash-card.green .dc-value { color: #27ae60; }
+.dash-card.blue { border-left-color: #2980b9; } .dash-card.blue .dc-value { color: #2980b9; }
+
+/* TABLES */
+.list-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+.list-table th { background: #2a2a2a; color: #D4AF6A; padding: 9px 12px; text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; border: none; }
+.list-table th.r { text-align: right; }
+.list-table td { padding: 9px 12px; border-bottom: 1px solid #eee; color: #333; vertical-align: middle; }
+.list-table td.r { text-align: right; font-weight: 500; }
+.list-table tr:hover td { background: #faf8f4; }
+
+/* MISC & TOAST */
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1a1a1a; color: #D4AF6A; padding: 12px 20px; font-size: 12px; border-left: 3px solid #B8943F; box-shadow: 0 4px 16px rgba(0,0,0,.2); z-index: 9999; display: none; border-radius: 2px; }
+
+/* PRINT RULES */
+@media print {
+    body { background: #fff; color: #000; }
+    #app, #loginScreen { display: none !important; }
+    #printArea { display: block !important; width: 100%; }
+}
